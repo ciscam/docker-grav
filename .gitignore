@@ -1,0 +1,5 @@
+/grav/*
+!/grav/user/
+/grav/user/plugins/*
+!/grav/user/plugins/github-pull
+/grav/user/themes/*

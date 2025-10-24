@@ -1,0 +1,9 @@
+version: '1.2'
+timestamp: 1761228574
+count: 1
+index:
+  ciscam:
+    storage_key: ciscam
+    storage_timestamp: 1761228574
+    key: ciscam
+    email: grav@yourdisposal.de
