@@ -3,6 +3,9 @@ namespace Grav\Plugin;
 
 use Composer\Autoload\ClassLoader;
 use Grav\Common\Plugin;
+use Grav\Common\Page\Collection;
+use Grav\Common\Uri;
+use Symfony\Component\Process\Process;
 
 /**
  * Class GithubPullPlugin
@@ -55,5 +58,50 @@ class GithubPullPlugin extends Plugin
         $this->enable([
             // Put your main events here
         ]);
+
+        /** @var Uri $uri */
+        $uri = $this->grav['uri'];
+        $config = $this->config();
+
+        $route = $config['route'] ?? null;
+        if ($route && $route == $uri->path()) {
+            $this->enable([
+                'onPageInitialized' => ['onPageInitialized', 0]
+            ]);
+        }
+    }
+
+    public function onPageInitialized(): void
+    {
+        $repoPath = getenv('GIT_REPO_PATH') ?: '/var/www/html';
+        $branch = getenv('GIT_BRANCH') ?: 'master';
+        $lastFile = "{$repoPath}/.last_pull";
+
+        $output = '';
+        $updated = false;
+
+        if (isset($_GET['run'])) {
+            // $process = Process::fromShellCommandline("cd {$repoPath} && git fetch origin {$branch} && git pull origin {$branch}");
+            $process = Process::fromShellCommandline("git status");
+            $process->run();
+            $output = $process->getOutput() ?: $process->getErrorOutput();
+            $updated = true;
+            file_put_contents($lastFile, date('Y-m-d H:i:s'));
+        }
+
+        $lastPull = file_exists($lastFile) ? trim(file_get_contents($lastFile)) : 'Never';
+
+        echo "<html><body style='font-family: monospace;'>";
+        echo "<h2>Git Update</h2>";
+        echo "<p>Repository path: {$repoPath}</p>";
+        echo "<p>Last pull: {$lastPull}</p>";
+        echo "<form method='get'><button name='run' value='1'>Run git pull</button></form>";
+
+        if ($updated) {
+            echo "<pre>{$output}</pre>";
+        }
+
+        echo "</body></html>";
+        exit;
     }
 }
