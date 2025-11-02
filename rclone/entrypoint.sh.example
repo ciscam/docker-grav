@@ -1,5 +1,9 @@
 #!/bin/sh
 
+# suppress the "NOTICE: Config file "/config/rclone/rclone.conf" not found - using defaults"
+mkdir -p /config/rclone/
+touch /config/rclone/rclone.conf
+
 while true; do
     # Backup target #1
     rclone copy /archive/ THENAMEOFYOURREMOTE:"Backup/Directory" -cM
