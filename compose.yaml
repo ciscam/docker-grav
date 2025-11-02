@@ -1,10 +1,8 @@
 volumes:
   grav-data:
-    driver: local
-    driver_opts:
-      type: none
-      device: $PWD/grav
-      o: bind
+  grav-pages:
+  enduser_dir:
+  sync_dir:
 
 services:
   grav:
@@ -13,3 +11,30 @@ services:
       - 8080:80
     volumes:
       - grav-data:/var/www/html
+      - grav-pages:/var/www/html/user/pages
+    stop_grace_period: 1s
+
+  # rclone docker, based on alpine:latest, configured via .env and entrypoint.sh files
+  rclone:
+    image: rclone/rclone
+    env_file:
+     - "rclone/.env"
+    volumes:
+      - ./rclone/entrypoint.sh:/entrypoint.sh:ro
+      - enduser_dir:/sync/:rw
+    entrypoint: sh /entrypoint.sh
+    stop_grace_period: 1s
+
+
+  # python docker, based on alpine:latest, configured via .env and entrypoint.sh files
+  transformer:
+    image: python:3.13-slim
+    volumes:
+      - ./transformer/entrypoint.sh:/app/entrypoint.sh:ro
+      - ./transformer/transform.py:/app/transform.py:ro
+      - enduser_dir:/app/src/:ro
+      - sync_dir:/app/src-local/:rw
+      - grav-pages:/app/dst/:rw
+    command: /app/entrypoint.sh
+    working_dir: /app
+    stop_grace_period: 1s

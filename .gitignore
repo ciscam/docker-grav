@@ -3,3 +3,9 @@
 /grav/user/plugins/*
 !/grav/user/plugins/github-pull
 /grav/user/themes/*
+
+.env*
+!.env.example
+
+rclone/entrypoint.sh*
+!rclone/entrypoint.sh.example

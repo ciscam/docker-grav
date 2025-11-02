@@ -1,0 +1,8 @@
+#!/bin/sh
+
+while true; do
+    # Backup target #1
+    rclone copy /archive/ THENAMEOFYOURREMOTE:"Backup/Directory" -cM
+
+    sleep 300
+done
