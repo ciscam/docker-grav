@@ -67,8 +67,8 @@ RUN (crontab -l; echo "* * * * * cd /var/www/html;/usr/local/bin/php bin/grav sc
 ############################# CUSTOM
 COPY site.yaml /var/www/html/user/config/
 COPY system.yaml /var/www/html/user/config/
-COPY quark.yaml /var/www/html/user/config/themes/
-COPY logo.png /var/www/html/user/themes/quark/images/logo/
+COPY mundana.yaml /var/www/html/user/config/themes/
+COPY logo.png /var/www/html/user/themes/mundana/images/logo/
 ############################# CUSTOM
 
 # Return to root user

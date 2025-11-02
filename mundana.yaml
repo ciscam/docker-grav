@@ -1,0 +1,6 @@
+enabled: true
+production-mode: true
+custom_logo:
+    - name: 'logo.png'
+custom_logo_mobile:
+    - name: 'logo.png'
