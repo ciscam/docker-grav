@@ -1,5 +1,9 @@
 #!/bin/sh
 
+# suppress the "NOTICE: Config file "/config/rclone/rclone.conf" not found - using defaults"
+mkdir -p /config/rclone/
+touch /config/rclone/rclone.conf
+
 while true; do
     # Copy from shared content directory: configs and pages
     rclone copy THENAMEOFYOURREMOTE:"CONTENT/DIRECTORY" /sync/ -cM
