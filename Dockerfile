@@ -21,10 +21,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     cron \
     vim \
+    libwebp-dev \
     && docker-php-ext-install opcache \
     && docker-php-ext-configure intl \
     && docker-php-ext-install intl \
-    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
     && docker-php-ext-install -j$(nproc) gd \
     && docker-php-ext-install zip \
     && rm -rf /var/lib/apt/lists/*
@@ -64,7 +65,12 @@ RUN curl -o grav.zip -SL https://getgrav.org/download/core/grav/${GRAV_VERSION} 
 # Create cron job for Grav maintenance scripts
 RUN (crontab -l; echo "* * * * * cd /var/www/html;/usr/local/bin/php bin/grav scheduler 1>> /dev/null 2>&1") | crontab -
 
-############################# CUSTOM
+############################# CUSTOM as www-data
+# go to Grav root
+WORKDIR /var/www/html
+# install requirements and mundana theme
+RUN bin/gpm install -y archives breadcrumbs feed form langswitcher pagination readingtime relatedpages shortcode-core simplesearch taxonomylist mundana
+# copy config and branding
 COPY site.yaml /var/www/html/user/config/
 COPY system.yaml /var/www/html/user/config/
 COPY mundana.yaml /var/www/html/user/config/themes/
