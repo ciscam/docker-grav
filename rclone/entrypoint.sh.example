@@ -1,8 +1,10 @@
 #!/bin/sh
 
 while true; do
-    # Backup target #1
-    rclone copy /archive/ THENAMEOFYOURREMOTE:"Backup/Directory" -cM
+    # Copy from shared content directory: configs and pages
+    rclone copy THENAMEOFYOURREMOTE:"CONTENT/DIRECTORY" /sync/ -cM
+    # Sync pages from shared content directory, overwriting local pages, deleting removed pages
+    rclone sync THENAMEOFYOURREMOTE:"CONTENT/DIRECTORY/pages" /sync/pages/ -cM
 
     sleep 300
 done
