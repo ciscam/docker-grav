@@ -71,10 +71,10 @@ WORKDIR /var/www/html
 # install requirements and mundana theme
 RUN bin/gpm install -y archives breadcrumbs feed form langswitcher pagination readingtime relatedpages shortcode-core simplesearch taxonomylist mundana
 # copy config and branding
-COPY site.yaml /var/www/html/user/config/
-COPY system.yaml /var/www/html/user/config/
-COPY mundana.yaml /var/www/html/user/config/themes/
-COPY logo.png /var/www/html/user/themes/mundana/images/logo/
+COPY --chown=www-data:www-data site.yaml /var/www/html/user/config/
+COPY --chown=www-data:www-data system.yaml /var/www/html/user/config/
+COPY --chown=www-data:www-data mundana.yaml /var/www/html/user/config/themes/
+COPY --chown=www-data:www-data logo.png /var/www/html/user/themes/mundana/images/logo/
 ############################# CUSTOM
 
 # Return to root user
